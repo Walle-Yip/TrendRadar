@@ -59,24 +59,24 @@ platforms:
       name: "今日头条"
     - id: "baidu"
       name: "百度热搜"
+    - id: "zhihu"
+      name: "知乎"
     - id: "wallstreetcn-hot"
       name: "华尔街见闻"
-    - id: "thepaper"
-      name: "澎湃新闻"
-    - id: "bilibili-hot-search"
-      name: "bilibili 热搜"
     - id: "cls-hot"
       name: "财联社热门"
     - id: "ifeng"
       name: "凤凰网"
-    - id: "tieba"
-      name: "贴吧"
+    - id: "thepaper"
+      name: "澎湃新闻"
+    - id: "bilibili-hot-search"
+      name: "bilibili 热搜"
     - id: "weibo"
       name: "微博"
+    - id: "tieba"
+      name: "贴吧"
     - id: "douyin"
       name: "抖音"
-    - id: "zhihu"
-      name: "知乎"
 
 
 
@@ -120,12 +120,31 @@ rss:
     - id: "ruanyifeng"
       name: "阮一峰的网络日志"
       url: "http://www.ruanyifeng.com/blog/atom.xml"
-      enabled: false                  # 禁用
-      # max_age_days: 3               # 示例：推送 3 天内的文章（更新较慢的博客）
-     
+      enabled: false
+
     - id: "yahoo-finance"
       name: "雅虎财经"
       url: "https://finance.yahoo.com/news/rssindex"
+
+    - id: "bing-tech"
+      name: "Bing科技"
+      url: "https://www.bing.com/news/search?q=科技+编程&format=RSS"
+
+    - id: "bing-global"
+      name: "Bing全球新闻"
+      url: "https://www.bing.com/news/search?q=全球新闻&format=RSS"
+
+    - id: "bing-ai"
+      name: "Bing人工智能"
+      url: "https://www.bing.com/news/search?q=人工智能&format=RSS"
+
+    - id: "bing-finance"
+      name: "Bing金融"
+      url: "https://www.bing.com/news/search?q=黄金价格+走势&format=RSS"
+
+
+
+
 
     # 自定义源示例
     # - id: "custom-feed"
@@ -278,8 +297,8 @@ display:
   #   - AI 分析：由 ai_analysis.include_standalone 开关控制，将完整数据送入 AI 做深度分析
   # 两者共享此处的平台/RSS 配置，但开关互相独立（可只开 AI 分析、不推送展示）
   standalone:
-    platforms: ["zhihu", "wallstreetcn-hot"]     # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
-    rss_feeds: []                     # RSS 源 ID 列表（如 ["hacker-news"]）
+    platforms: ["toutiao","baidu","zhihu","weibo","wallstreetcn-hot","cls-hot","bilibili-hot-search"] # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
+    rss_feeds: ["bing-global"] # RSS 源 ID 列表（如 ["hacker-news"]）
     max_items: 20                     # 每个源最多展示条数（0=不限制）
 
 
@@ -587,7 +606,7 @@ advanced:
   # 以下为内部参数（一般无需修改）
   # 消息分批大小（字节）- 内部配置，请勿修改
   batch_size:
-    default: 4000
+    默认: 4000
     dingtalk: 20000
     feishu: 30000
     bark: 4000
